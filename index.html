@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV-Remote</title>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <td></td>
+            <td><button onclick="up()">↑</button></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><button onclick="left()">←</button></td>
+            <td><button onclick="enter()">↵</button></td>
+            <td><button onclick="right()">→</button></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td><button onclick="down()">↓</button></td>
+            <td></td>
+        </tr>
+    </table>
+</body>
+<script>
+
+    function send(text) {
+        fetch("http://127.0.0.1:8080/", {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({type: text})
+        });
+    }
+    function up() {
+        send("up");
+    }
+
+    function down() {
+        send("down");
+    }
+
+    function left() {
+        send("left");
+    }
+
+    function right() {
+        send("right");
+    }
+
+    function enter() {
+        send("enter");
+    }
+</script>
+<style>
+    body {
+        overflow: hidden;
+        width: 100vw;
+        height: 100vh;
+        background-color: #091010;
+    }
+
+    table {
+        width: 100vw;
+        height: 100vh;
+        text-align: center;
+    }
+
+    button {
+        width: 30vw;
+        height: 30vh;
+        background-color: #2f4f4f;
+        border-radius: 15%;
+    }
+
+    button:hover {
+        background-color: #111d1d;
+    }
+</style>
+
+</html>
