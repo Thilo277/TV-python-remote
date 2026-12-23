@@ -5,7 +5,7 @@ This is a simple TV-Remote written in python. It fires up a simple webserver wit
 Only works on Linux
 
 Packages needed for this: 
-- [evdev](https://python-evdev.readthedocs.io/en/latest/tutorial.html#injecting-input)
+- [evdev](https://python-evdev.readthedocs.io/en/latest/install.html)
 
 ## Usage
 Run helper.sh and open the IP-Adress displayed in the notification on another device in your network.
