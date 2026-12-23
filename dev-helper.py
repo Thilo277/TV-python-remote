@@ -9,5 +9,5 @@ def run():
         if event.type == evdev.ecodes.EV_KEY:
             print(evdev.categorize(event))
 
-print(e.KEY_TAB)
-# run()
+#print(e.KEY_TAB)
+run()
