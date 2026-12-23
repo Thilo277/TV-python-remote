@@ -11,51 +11,32 @@
     <table>
         <tr>
             <td></td>
-            <td><button onclick="up()">↑</button></td>
+            <td><button onclick="send(103)">↑</button></td>
             <td></td>
         </tr>
         <tr>
-            <td><button onclick="left()">←</button></td>
-            <td><button onclick="enter()">↵</button></td>
-            <td><button onclick="right()">→</button></td>
+            <td><button onclick="send(105)">←</button></td>
+            <td><button onclick="send(28)">↵</button></td>
+            <td><button onclick="send(106)">→</button></td>
         </tr>
         <tr>
             <td></td>
-            <td><button onclick="down()">↓</button></td>
-            <td></td>
+            <td><button onclick="send(108)">↓</button></td>
+            <td><button onclick="send(125)">≡</button></td>
         </tr>
     </table>
 </body>
 <script>
 
     function send(text) {
-        fetch("http://127.0.0.1:8080/", {
+        fetch("", {
             method: "POST",
             mode: "no-cors",
             headers: {
-                "Content-Type": "application/json",
+                "Content-Type": "text/plain",
             },
-            body: JSON.stringify({type: text})
+            body: text
         });
-    }
-    function up() {
-        send("up");
-    }
-
-    function down() {
-        send("down");
-    }
-
-    function left() {
-        send("left");
-    }
-
-    function right() {
-        send("right");
-    }
-
-    function enter() {
-        send("enter");
     }
 </script>
 <style>
@@ -79,7 +60,7 @@
         border-radius: 15%;
     }
 
-    button:hover {
+    button:active {
         background-color: #111d1d;
     }
 </style>
